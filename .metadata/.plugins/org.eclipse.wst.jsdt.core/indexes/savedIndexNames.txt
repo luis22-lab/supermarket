@@ -1,0 +1,7 @@
+INDEX VERSION 1.4+C:\Users\Luis\Desktop\supermarket\.metadata\.plugins\org.eclipse.wst.jsdt.core\indexes
+2740388987.index
+1194443850.index
+1509666594.index
+3400774175.index
+3896158832.index
+3021064960.index

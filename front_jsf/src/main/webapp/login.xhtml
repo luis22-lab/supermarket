@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+<h:head>
+    <title>Supermarket - Inicio de sesión</title>
+    <style>
+        body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #0a1f44, #1a3a6e); }
+        .container { height: 100vh; display: flex; justify-content: center; align-items: center; }
+        .card { background: #fff; padding: 40px; width: 360px; border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,0.25); text-align: center; }
+        .logo-title { font-size: 24px; font-weight: bold; color: #0a1f44; margin-bottom: 25px; }
+        .field { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }
+        .btn-login { width: 100%; margin-top: 15px; padding: 10px; background-color: #0a1f44; color: #fff; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; }
+        .btn-login:hover { background-color: #1a3a6e; }
+        .register-link { display: inline-block; margin-top: 12px; color: #1a3a6e; text-decoration: none; font-size: 14px; }
+        .register-link:hover { text-decoration: underline; }
+        .msg { margin-bottom: 15px; text-align: left; font-size: 14px; }
+        .msg-error { color: #b00020; }
+        .msg-info { color: #0a5c2e; }
+    </style>
+</h:head>
+<h:body>
+<div class="container">
+    <div class="card">
+        <div class="logo-title">Supermarket</div>
+
+        <h:panelGroup rendered="#{not empty param.error}" layout="block" styleClass="msg msg-error">
+            <h:outputText value="Usuario o contraseña incorrectos."/>
+        </h:panelGroup>
+
+        <h:panelGroup rendered="#{not empty param.logout}" layout="block" styleClass="msg msg-info">
+            <h:outputText value="Sesión cerrada correctamente."/>
+        </h:panelGroup>
+
+        <form method="post" action="#{request.contextPath}/auth_login">
+            <ui:fragment rendered="#{not empty request.getAttribute('_csrf')}">
+                <input type="hidden" name="#{request.getAttribute('_csrf').parameterName}"
+                       value="#{request.getAttribute('_csrf').token}"/>
+            </ui:fragment>
+
+            <input type="text" name="username" class="field" placeholder="Usuario" autocomplete="username" required="required"/>
+            <br/><br/>
+            <input type="password" name="password" class="field" placeholder="Contraseña" autocomplete="current-password" required="required"/>
+            <button type="submit" class="btn-login">Entrar</button>
+            <br/>
+            <h:outputLink value="#{request.contextPath}/pages/high-client.xhtml" styleClass="register-link">
+                Registrar nuevo cliente
+            </h:outputLink>
+        </form>
+    </div>
+</div>
+</h:body>
+</html>

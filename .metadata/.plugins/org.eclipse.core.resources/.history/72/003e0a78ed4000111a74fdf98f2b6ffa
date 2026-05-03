@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>Alta de Cliente</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(180deg, #f6f8fb 0%, #edf1f7 100%);
+            color: #1f2a44;
+        }
+        .page-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 16px;
+            box-sizing: border-box;
+        }
+        .register-card {
+            width: 100%;
+            max-width: 560px;
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 12px 32px rgba(21, 36, 74, 0.14);
+            padding: 32px;
+            box-sizing: border-box;
+        }
+        .brand-title {
+            text-align: center;
+            margin: 0 0 8px 0;
+            font-size: 34px;
+            letter-spacing: 4px;
+            color: #0a1f44;
+            font-weight: 800;
+        }
+        .form-title {
+            text-align: center;
+            margin: 0 0 26px 0;
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a3a6e;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px 18px;
+        }
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .field-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #2a3551;
+        }
+        .field-group .ui-inputfield,
+        .field-group .ui-selectonemenu {
+            width: 100% !important;
+            box-sizing: border-box;
+        }
+        .field-group .ui-selectonemenu {
+            display: block;
+        }
+        .submit-row {
+            margin-top: 22px;
+            text-align: center;
+        }
+        .save-btn {
+            min-width: 280px;
+            border-radius: 10px !important;
+            background: #4d7dff !important;
+            border-color: #4d7dff !important;
+            color: #ffffff !important;
+            font-weight: 700 !important;
+            font-size: 18px !important;
+            padding: 12px 24px !important;
+            text-shadow: none !important;
+        }
+        .save-btn:hover {
+            background: #3f6ff0 !important;
+            border-color: #3f6ff0 !important;
+            color: #ffffff !important;
+        }
+        @media (max-width: 768px) {
+            .register-card {
+                padding: 22px;
+            }
+            .brand-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</h:head>
+<h:body>
+    <div class="page-wrapper">
+        <div class="register-card">
+            <h1 class="brand-title">SUPERMARKET</h1>
+            <h2 class="form-title">Nuevo registro de cliente</h2>
+
+            <h:form id="highClientForm">
+                <p:messages id="messages" showDetail="true" closable="true"/>
+
+                <div class="form-grid">
+                    <div class="field-group">
+                        <p:outputLabel for="usuario" value="Usuario" styleClass="field-label"/>
+                        <p:inputText id="usuario" value="#{highClientBean.usuario}" required="true"/>
+                    </div>
+
+                    <div class="field-group">
+                        <p:outputLabel for="password" value="Password" styleClass="field-label"/>
+                        <p:password id="password" value="#{highClientBean.password}" feedback="false" required="true"/>
+                    </div>
+
+                    <div class="field-group">
+                        <p:outputLabel for="confirmPassword" value="Confirmar password" styleClass="field-label"/>
+                        <p:password id="confirmPassword" feedback="false" required="true"/>
+                    </div>
+
+                    <div class="field-group">
+                        <p:outputLabel for="nombre" value="Nombre" styleClass="field-label"/>
+                        <p:inputText id="nombre" value="#{highClientBean.nombre}" required="true"/>
+                    </div>
+
+                    <div class="field-group">
+                        <p:outputLabel for="apellidos" value="Apellidos" styleClass="field-label"/>
+                        <p:inputText id="apellidos" value="#{highClientBean.apellidos}" required="true"/>
+                    </div>
+
+                    <div class="field-group">
+                        <p:outputLabel for="tipoDocumento" value="Tipo de documento" styleClass="field-label"/>
+                        <p:selectOneMenu id="tipoDocumento" value="#{highClientBean.tipoDocumento}" required="true">
+                            <f:selectItem itemLabel="Seleccione" itemValue="" noSelectionOption="true"/>
+                            <f:selectItem itemLabel="DNI" itemValue="DNI"/>
+                            <f:selectItem itemLabel="CE" itemValue="CE"/>
+                            <f:selectItem itemLabel="PASAPORTE" itemValue="PASAPORTE"/>
+                        </p:selectOneMenu>
+                    </div>
+
+                    <div class="field-group">
+                        <p:outputLabel for="numeroDocumento" value="Numero de documento" styleClass="field-label"/>
+                        <p:inputHidden id="numeroDocumento" value="#{highClientBean.numeroDocumento}" required="true"/>
+                    </div>
+
+                    <div class="field-group">
+                        <p:outputLabel for="telefono" value="TLF" styleClass="field-label"/>
+                        <p:inputText id="telefono" value="#{highClientBean.telefono}" required="true"/>
+                    </div>
+
+                    <div class="field-group">
+                        <p:outputLabel for="email" value="Email" styleClass="field-label"/>
+                        <p:inputText id="email" value="#{highClientBean.email}" required="true"/>
+                    </div>
+                </div>
+
+                <div class="submit-row">
+                    <p:commandButton value="Guardar" action="#{highClientBean.guardar}" update="messages" styleClass="save-btn"/>
+                </div>
+            </h:form>
+        </div>
+    </div>
+</h:body>
+</html>

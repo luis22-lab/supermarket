@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>Supermarket - Bienvenida</title>
+    <style>
+        body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; background: #f3f6fb; color: #1f2937; }
+        .topbar { display: flex; align-items: center; justify-content: space-between; padding: 0 28px; height: 68px; background: #fff; border-bottom: 1px solid #e5e7eb; }
+        .brand { font-size: 22px; font-weight: 700; color: #0a1f44; }
+        .topbar-right { display: flex; align-items: center; gap: 12px; }
+        .main { max-width: 1080px; margin: 28px auto; padding: 0 20px; box-sizing: border-box; }
+        .hero { background: linear-gradient(135deg, #0a1f44, #1a3a6e); color: #fff; border-radius: 14px; padding: 26px 28px; }
+        .hero-title { margin: 0; font-size: 26px; font-weight: 700; }
+        .hero-subtitle { margin: 8px 0 0 0; font-size: 15px; opacity: 0.95; }
+        .btn-logout { background-color: #0e9ec9; border: none; border-radius: 8px; color: #fff; padding: 9px 14px; font-weight: 600; cursor: pointer; }
+    </style>
+</h:head>
+<h:body>
+<header class="topbar">
+    <div class="brand">Supermarket</div>
+    <div class="topbar-right">
+        <div>Hola, <h:outputText value="#{request.userPrincipal.name}" /></div>
+        <h:form prependId="false">
+            <p:commandButton value="Cerrar sesión"
+                             ajax="false"
+                             type="button"
+                             onclick="window.location='#{request.contextPath}/perform_logout'; return false;"
+                             styleClass="btn-logout"/>
+        </h:form>
+    </div>
+</header>
+
+<main class="main">
+    <section class="hero">
+        <h1 class="hero-title">Bienvenido al Front JSF</h1>
+        <p class="hero-subtitle">Base lista para montar módulos de accounts, sales e inventory.</p>
+    </section>
+</main>
+</h:body>
+</html>

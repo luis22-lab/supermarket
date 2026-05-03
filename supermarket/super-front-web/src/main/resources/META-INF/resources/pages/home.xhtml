@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+<h:head>
+    <title>Supermarket - Bienvenida</title>
+    <style>
+        body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; background: #f3f6fb; color: #1f2937; }
+        .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 28px; min-height: 68px; background: #fff; border-bottom: 1px solid #e5e7eb; }
+        .brand { font-size: 22px; font-weight: 700; color: #0a1f44; }
+        .search-wrapper { flex: 1; max-width: 420px; }
+        .search-input { width: 100%; border-radius: 8px; }
+        .search-actions { margin-top: 8px; display: flex; gap: 8px; }
+        .topbar-right { display: flex; align-items: center; gap: 12px; }
+        .main { max-width: 1080px; margin: 28px auto; padding: 0 20px; box-sizing: border-box; }
+        .hero { background: linear-gradient(135deg, #0a1f44, #1a3a6e); color: #fff; border-radius: 14px; padding: 26px 28px; }
+        .hero-title { margin: 0; font-size: 26px; font-weight: 700; }
+        .hero-subtitle { margin: 8px 0 0 0; font-size: 15px; opacity: 0.95; }
+        .products-section { margin-top: 24px; background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 20px; }
+        .products-title { margin: 0 0 14px 0; font-size: 20px; color: #0a1f44; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+        .product-card { border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px; background: #f9fbff; }
+        .product-name { margin: 0 0 6px 0; font-size: 16px; font-weight: 700; color: #111827; }
+        .product-detail { margin: 0; font-size: 14px; color: #4b5563; }
+        .product-price { margin: 8px 0 0 0; font-size: 16px; font-weight: 700; color: #0e9ec9; }
+        .pager { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .pager-info { color: #4b5563; font-size: 14px; }
+        .btn-logout { background-color: #0e9ec9; border: none; border-radius: 8px; color: #fff; padding: 9px 14px; font-weight: 600; cursor: pointer; }
+    </style>
+</h:head>
+<h:body>
+    <h:outputText value="#{searchProductBean != null}" />
+<p:messages id="globalMessages"
+            showSummary="true"
+            showDetail="true"
+            closable="true"
+            globalOnly="true" />
+<header class="topbar">
+    <div class="brand">Supermarket</div>
+    <div class="search-wrapper">
+        <h:form id="searchForm" prependId="false">
+            <ui:include src="/fragments/csrf-token.xhtml" />
+            <p:inputText id="searchProduct"
+                         value="#{searchProductBean.searchName}"
+                         placeholder="Buscar productos..."
+                         styleClass="search-input" />
+            <div class="search-actions">
+                <p:commandButton value="Buscar"
+                                 action="#{searchProductBean.search}"
+                                 process="@form"
+                                 update=":productsSection :globalMessages" />
+                <p:commandButton value="Limpiar"
+                                 action="#{searchProductBean.clear}"
+                                 ajax="false"
+                                 process="@this"
+                                 update=":searchForm :productsSection :globalMessages" />
+            </div>
+        </h:form>
+    </div>
+    <div class="topbar-right">
+        <div>Hola, <h:outputText value="#{request.userPrincipal.name}" /></div>
+        <h:form prependId="false">
+            <p:commandButton value="Cerrar sesión"
+                             ajax="false"
+                             type="button"
+                             onclick="window.location='#{request.contextPath}/login.xhtml'; return false;"
+                             styleClass="btn-logout"/>
+        </h:form>
+    </div>
+</header>
+
+<main class="main">
+    <section class="hero">
+        <h1 class="hero-title">Bienvenido al Front JSF</h1>
+        <p class="hero-subtitle">Base lista para montar módulos de accounts, sales e inventory.</p>
+    </section>
+    <h:panelGroup id="productsSection" layout="block" styleClass="products-section">
+        <h2 class="products-title">Productos</h2>
+        <div class="products-grid">
+            <ui:repeat value="#{searchProductBean.lista}" var="item">
+                <article class="product-card">
+                    <h3 class="product-name">
+                        <h:outputText value="#{item.productName}" />
+                    </h3>
+                    <p class="product-detail">
+                        <h:outputText value="Marca: #{item.brandName}" />
+                    </p>
+                    <p class="product-price">
+                        <h:outputText value="Precio: #{item.price}" />
+                    </p>
+                </article>
+            </ui:repeat>
+            <h:panelGroup rendered="#{empty searchProductBean.lista}">
+                <article class="product-card">
+                    <h3 class="product-name">Sin resultados</h3>
+                    <p class="product-detail">Escribe un nombre y pulsa Buscar.</p>
+                </article>
+            </h:panelGroup>
+        </div>
+        <h:form id="paginationForm" prependId="false">
+            <ui:include src="/fragments/csrf-token.xhtml" />
+            <h:inputHidden id="searchNamePager" value="#{searchProductBean.searchName}" />
+            <h:inputHidden id="appliedQueryPager" value="#{searchProductBean.appliedQuery}" />
+            <div class="pager">
+                <p:commandButton value="Anterior"
+                                 action="#{searchProductBean.prevPage}"
+                                 ajax="false"
+                                 process="@form"
+                                 update=":productsSection :globalMessages"
+                                 disabled="#{searchProductBean.page le 0}" />
+                <span class="pager-info">
+                    Página #{searchProductBean.page + 1} de
+                    #{searchProductBean.totalPages eq 0 ? 1 : searchProductBean.totalPages}
+                    | Total: #{searchProductBean.totalElements}
+                </span>
+                <p:commandButton value="Siguiente"
+                                 action="#{searchProductBean.nextPage}"
+                                 ajax="false"
+                                 process="@form"
+                                 update=":productsSection :globalMessages"
+                                 disabled="#{searchProductBean.page + 1 ge searchProductBean.totalPages}" />
+            </div>
+        </h:form>
+    </h:panelGroup>
+</main>
+</h:body>
+</html>
